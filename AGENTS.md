@@ -89,6 +89,7 @@ node --check <file>    # syntax check (usado pelo CI em src/app.js, brain.js, mo
 - **DOM/UI:** tudo via `document.getElementById` com ids `-` (ex: `model-select`, `user-input`, `messages`).
 - **Vendor:** `vendor/wllama*` sao binarios WASM + lib versionada. **Nao modificar**; referencie via caminho relativo ao JS (ex: `WLLAMA_JS_URL`).
 - **Paths de recursos do wllama em `engine.js`:** resolva SEMPRE com `new URL(caminho, import.meta.url)` (absoluta, relativa ao modulo). O wllama resolve paths crus contra `document.baseURI` (a PAGINA); no deploy do Pages (subpath `/hemorroidabot/`) um `../vendor/...` cru pediria `<origem>/vendor/...` fora do site (404 em HTML -> "expected magic word" no WASM). Regressao coberta por `test/engine-paths.test.js`.
+- **Commits Git:** todos os commits DEVEM (SHOULD) seguir o **Conventional Commits** (`<type>[escopo opcional][!]: <descricao>`, corpo e rodapes opcionais como `BREAKING CHANGE:`; ex.: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`). Use SEMPRE a **versao mais recente** da especificacao, fazendo fetch dela diretamente no sandbox da IA (`https://www.conventionalcommits.org/` — ref. `https://www.conventionalcommits.org/en/v1.0.0/`).
 
 ## 6. Regras de dependencias
 
@@ -125,3 +126,4 @@ node --check <file>    # syntax check (usado pelo CI em src/app.js, brain.js, mo
 - [ ] Nenhuma dependencia nova desnecessaria; CommonJS; sem tocar em `vendor/`.
 - [ ] Se mudou logica de API: verificado CORS-friendly/keyless e toggle de mortas.
 - [ ] README/arquivos de docs atualizados quando UI/APIs mudarem.
+- [ ] Commits seguem a versao mais recente do Conventional Commits (obtida via fetch no sandbox da IA).
